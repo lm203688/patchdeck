@@ -23,6 +23,7 @@ struct RunView: View {
                 statusRow
                 enemyPanel
                 logStrip
+                tableView
                 Spacer(minLength: 6)
                 handRow
                 footer
@@ -177,6 +178,50 @@ struct RunView: View {
             Spacer(minLength: 0)
         }
         .padding(.vertical, 8)
+    }
+
+    // MARK: Table
+
+    private var tableView: some View {
+        HStack(alignment: .center, spacing: 14) {
+            pileCard(label: "DRAW", count: game.drawPile.count, glyph: "▤")
+            VStack(spacing: 7) {
+                Caption(text: "ON THE TABLE")
+                Text(game.logLine.isEmpty ? "READ THE INTENT" : game.logLine.uppercased())
+                    .font(Face.mono(15, weight: .medium))
+                    .foregroundStyle(Ink.accent)
+                    .multilineTextAlignment(.center)
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.7)
+                Text("NEXT: \(game.enemy.intent.label)")
+                    .font(Face.label(10))
+                    .tracking(1.1)
+                    .foregroundStyle(Ink.dim)
+                SheetRule().padding(.horizontal, 18).padding(.top, 2)
+            }
+            .frame(maxWidth: .infinity)
+            pileCard(label: "DISCARD", count: game.discard.count, glyph: "◇")
+        }
+        .frame(height: 156)
+        .padding(.vertical, 10)
+    }
+
+    private func pileCard(label: String, count: Int, glyph: String) -> some View {
+        VStack(spacing: 7) {
+            Text(glyph)
+                .font(Face.mono(18, weight: .medium))
+                .foregroundStyle(Ink.dim)
+                .frame(width: 66, height: 84)
+                .overlay(RoundedRectangle(cornerRadius: 3).stroke(Ink.rule, lineWidth: 1))
+            Text("\(count)")
+                .font(Face.mono(15, weight: .semibold))
+                .foregroundStyle(Ink.body)
+            Text(label)
+                .font(Face.label(9))
+                .tracking(1.3)
+                .foregroundStyle(Ink.dim)
+        }
+        .frame(width: 74)
     }
 
     // MARK: Hand
