@@ -198,7 +198,7 @@ struct RunView: View {
                     .font(Face.label(10))
                     .tracking(1.1)
                     .foregroundStyle(Ink.dim)
-                Text("KEPT RULES \(game.deck.count + game.hand.count)")
+                Text("KEPT RULES \(game.deckIDs.count)")
                     .font(Face.label(9))
                     .tracking(1.2)
                     .foregroundStyle(Ink.dim)
