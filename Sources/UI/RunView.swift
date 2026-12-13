@@ -23,8 +23,9 @@ struct RunView: View {
                 statusRow
                 enemyPanel
                 logStrip
+                Spacer(minLength: 0)
                 tableView
-                Spacer(minLength: 6)
+                Spacer(minLength: 0)
                 handRow
                 footer
             }
@@ -197,13 +198,17 @@ struct RunView: View {
                     .font(Face.label(10))
                     .tracking(1.1)
                     .foregroundStyle(Ink.dim)
+                Text("KEPT RULES \(game.deck.count + game.hand.count)")
+                    .font(Face.label(9))
+                    .tracking(1.2)
+                    .foregroundStyle(Ink.dim)
                 SheetRule().padding(.horizontal, 18).padding(.top, 2)
             }
             .frame(maxWidth: .infinity)
             pileCard(label: "DISCARD", count: game.discard.count, glyph: "◇")
         }
-        .frame(height: 156)
-        .padding(.vertical, 10)
+        .frame(maxHeight: .infinity)
+        .padding(.vertical, 8)
     }
 
     private func pileCard(label: String, count: Int, glyph: String) -> some View {
@@ -211,7 +216,7 @@ struct RunView: View {
             Text(glyph)
                 .font(Face.mono(18, weight: .medium))
                 .foregroundStyle(Ink.dim)
-                .frame(width: 66, height: 84)
+                .frame(width: 92, height: 116)
                 .overlay(RoundedRectangle(cornerRadius: 3).stroke(Ink.rule, lineWidth: 1))
             Text("\(count)")
                 .font(Face.mono(15, weight: .semibold))
@@ -221,7 +226,7 @@ struct RunView: View {
                 .tracking(1.3)
                 .foregroundStyle(Ink.dim)
         }
-        .frame(width: 74)
+        .frame(width: 96)
     }
 
     // MARK: Hand
