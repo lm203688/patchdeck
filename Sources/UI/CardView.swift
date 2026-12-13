@@ -10,7 +10,7 @@ struct CardFace: View {
     private var tint: Color {
         switch card.kind {
         case .trace: return Ink.alarm
-        case .guard: return Ink.shield
+        case .brace: return Ink.shield
         case .tactic: return Ink.latent
         case .power: return Ink.accent
         }

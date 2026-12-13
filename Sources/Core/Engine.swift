@@ -97,9 +97,9 @@ final class PatchGame: ObservableObject {
         var dealt = 0
         if card.damage > 0 {
             var amount = card.damage + focus
-            if enemy.guard > 0 {
-                let absorbed = min(enemy.guard, amount)
-                enemy.guard -= absorbed
+            if enemy.brace > 0 {
+                let absorbed = min(enemy.brace, amount)
+                enemy.brace -= absorbed
                 amount -= absorbed
             }
             if amount > 0 {
@@ -136,8 +136,8 @@ final class PatchGame: ObservableObject {
                 playerHP -= incoming
                 Tap.missed()
             }
-        case .guard:
-            enemy.guard += intent.value
+        case .brace:
+            enemy.brace += intent.value
         case .drain:
             playerHP -= intent.value
             enemy.hp = min(enemy.maxHP, enemy.hp + intent.value)
@@ -249,7 +249,7 @@ final class PatchGame: ObservableObject {
         game.enemy = Enemy(kind: .depth)
         game.enemy.hp = 26
         game.enemy.step = 3
-        game.enemy.guard = 4
+        game.enemy.brace = 4
         game.playerHP = 43
         game.block = 6
         game.focus = 2

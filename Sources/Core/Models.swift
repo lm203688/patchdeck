@@ -3,7 +3,7 @@ import Foundation
 // MARK: - Cards
 
 enum CardKind: String, Codable {
-    case trace, guard, tactic, power
+    case trace, brace, tactic, power
 }
 
 struct Card: Identifiable, Hashable {
@@ -23,7 +23,7 @@ struct Card: Identifiable, Hashable {
     var glyph: String {
         switch kind {
         case .trace: return "→"
-        case .guard: return "▤"
+        case .brace: return "▤"
         case .tactic: return "◇"
         case .power: return "✦"
         }
@@ -53,17 +53,17 @@ enum Deck {
         }
         let list: [(String, Card)] = [
             make("trace", "TRACE", 1, .trace, "Deal 6.", damage: 6),
-            make("guard", "GUARD", 1, .guard, "Block 5.", block: 5),
+            make("guard", "GUARD", 1, .brace, "Block 5.", block: 5),
             make("scan", "SCAN", 1, .tactic, "Draw 1.", draw: 1),
             make("patch", "PATCH", 1, .tactic, "Deal 4. Block 3.", damage: 4, block: 3),
             make("deep_trace", "DEEP TRACE", 2, .trace, "Deal 14.", damage: 14),
-            make("wide_guard", "WIDE GUARD", 2, .guard, "Block 12.", block: 12),
+            make("wide_guard", "WIDE GUARD", 2, .brace, "Block 12.", block: 12),
             make("split", "SPLIT", 1, .tactic, "Draw 2. Deal 2.", damage: 2, draw: 2),
             make("recursion", "RECURSION", 2, .power, "Focus +2 for this run.", focus: 2),
             make("refactor", "REFACTOR", 0, .tactic, "Block 4.", block: 4),
             make("fsck", "FSCK", 2, .trace, "Deal 9. Weaken 3.", damage: 9, weaken: 3),
-            make("cache", "CACHE", 1, .guard, "Block 6. Draw 1.", block: 6, draw: 1),
-            make("rollback", "ROLLBACK", 2, .guard, "Block 9. Heal 3.", block: 9, heal: 3),
+            make("cache", "CACHE", 1, .brace, "Block 6. Draw 1.", block: 6, draw: 1),
+            make("rollback", "ROLLBACK", 2, .brace, "Block 9. Heal 3.", block: 9, heal: 3),
             make("grep", "GREP", 1, .tactic, "Draw 3.", draw: 3),
             make("checksum", "CHECKSUM", 1, .trace, "Deal your Focus + 5.", damage: 5, scaling: true),
             make("rebase", "REBASE", 3, .trace, "Deal 22.", damage: 22),
@@ -96,7 +96,7 @@ struct EnemyIntent {
     var label: String {
         switch kind {
         case .attack: return "ATTACK \(value)"
-        case .guard: return "GUARD \(value)"
+        case .brace: return "GUARD \(value)"
         case .drain: return "DRAIN \(value)"
         }
     }
@@ -153,21 +153,21 @@ enum EnemyKind: String, CaseIterable {
         switch self {
         case .nullRef:
             return [EnemyIntent(kind: .attack, value: 7), EnemyIntent(kind: .attack, value: 7),
-                    EnemyIntent(kind: .guard, value: 4), EnemyIntent(kind: .attack, value: 10)]
+                    EnemyIntent(kind: .brace, value: 4), EnemyIntent(kind: .attack, value: 10)]
         case .timer:
             return [EnemyIntent(kind: .attack, value: 8), EnemyIntent(kind: .drain, value: 2),
                     EnemyIntent(kind: .attack, value: 11)]
         case .syntax:
-            return [EnemyIntent(kind: .attack, value: 6), EnemyIntent(kind: .guard, value: 6),
+            return [EnemyIntent(kind: .attack, value: 6), EnemyIntent(kind: .brace, value: 6),
                     EnemyIntent(kind: .attack, value: 12)]
         case .depth:
             return [EnemyIntent(kind: .attack, value: 5), EnemyIntent(kind: .attack, value: 9),
-                    EnemyIntent(kind: .guard, value: 5), EnemyIntent(kind: .attack, value: 15)]
+                    EnemyIntent(kind: .brace, value: 5), EnemyIntent(kind: .attack, value: 15)]
         case .leak:
             return [EnemyIntent(kind: .drain, value: 4), EnemyIntent(kind: .attack, value: 7),
                     EnemyIntent(kind: .drain, value: 5), EnemyIntent(kind: .attack, value: 12)]
         case .kernel:
-            return [EnemyIntent(kind: .attack, value: 9), EnemyIntent(kind: .guard, value: 8),
+            return [EnemyIntent(kind: .attack, value: 9), EnemyIntent(kind: .brace, value: 8),
                     EnemyIntent(kind: .attack, value: 14), EnemyIntent(kind: .drain, value: 6),
                     EnemyIntent(kind: .attack, value: 18)]
         }
@@ -179,7 +179,7 @@ struct Enemy {
     var hp: Int
     var maxHP: Int
     var stance: Int
-    var guard: Int
+    var brace: Int
     var step: Int
 
     init(kind: EnemyKind) {
@@ -187,7 +187,7 @@ struct Enemy {
         self.hp = kind.hp
         self.maxHP = kind.hp
         self.stance = 0
-        self.guard = 0
+        self.brace = 0
         self.step = 0
     }
 

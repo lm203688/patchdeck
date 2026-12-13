@@ -143,8 +143,8 @@ struct RunView: View {
             Meter(value: game.enemy.hp, total: game.enemy.maxHP, tint: Ink.alarm, height: 5)
             HStack(spacing: 6) {
                 Chip(text: game.enemy.intent.label, tint: intentTint)
-                if game.enemy.guard > 0 {
-                    Chip(text: "BRACE \(game.enemy.guard)", tint: Ink.shield)
+                if game.enemy.brace > 0 {
+                    Chip(text: "BRACE \(game.enemy.brace)", tint: Ink.shield)
                 }
                 if game.enemy.stance > 0 {
                     Chip(text: "WEAK \(game.enemy.stance)", tint: Ink.latent)
@@ -160,7 +160,7 @@ struct RunView: View {
     private var intentTint: Color {
         switch game.enemy.intent.kind {
         case .attack: return Ink.alarm
-        case .guard: return Ink.shield
+        case .brace: return Ink.shield
         case .drain: return Ink.latent
         }
     }
