@@ -86,7 +86,7 @@ enum Deck {
 // MARK: - Enemy
 
 enum IntentKind {
-    case attack, guard, drain
+    case attack, brace, drain
 }
 
 struct EnemyIntent {
